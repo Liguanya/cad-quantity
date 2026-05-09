@@ -1,0 +1,24 @@
+# CAD图纸算量系统 - Python依赖
+
+# Web框架
+Flask==3.0.0
+flask-cors==4.0.0
+
+# DWG文件处理
+ezdxf==1.1.0
+
+# Excel导出
+openpyxl==3.1.2
+
+# 数值计算
+numpy>=1.24.0
+
+# 可选：DWG原生支持（需要安装LibreDWG）
+# python-libredwg>=0.12.0
+
+# 生产环境
+gunicorn==21.2.0
+
+# 开发环境
+pytest==7.4.0
+pytest-cov==4.1.0

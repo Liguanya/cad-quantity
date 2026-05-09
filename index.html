@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAD图纸算量系统 - GB/T 50856-2024</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="4" y="4" width="40" height="40" rx="8" stroke="#2563eb" stroke-width="3"/>
+                    <path d="M12 32V16L24 12L36 16V32L24 36L12 32Z" stroke="#2563eb" stroke-width="2" fill="none"/>
+                    <line x1="24" y1="12" x2="24" y2="36" stroke="#2563eb" stroke-width="2"/>
+                    <line x1="12" y1="16" x2="36" y2="16" stroke="#2563eb" stroke-width="2"/>
+                </svg>
+            </div>
+            <h1>CAD图纸算量系统</h1>
+            <p class="subtitle">基于 GB/T 50856-2024《建设工程工程量清单计价标准》</p>
+        </header>
+
+        <main>
+            <!-- 上传区域 -->
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <h3>拖拽DWG文件到此处</h3>
+                    <p>或点击选择文件</p>
+                    <input type="file" id="fileInput" accept=".dwg" hidden>
+                    <button class="btn btn-primary" id="selectBtn">选择DWG文件</button>
+                </div>
+                
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <div class="file-name" id="fileName"></div>
+                    <div class="file-size" id="fileSize"></div>
+                </div>
+            </div>
+
+            <!-- 处理进度 -->
+            <div class="progress-section" id="progressSection" style="display: none;">
+                <div class="progress-header">
+                    <span class="progress-title">处理中...</span>
+                    <span class="progress-percent" id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-steps">
+                    <div class="step" id="step1">
+                        <span class="step-icon">1</span>
+                        <span class="step-text">上传文件</span>
+                    </div>
+                    <div class="step" id="step2">
+                        <span class="step-icon">2</span>
+                        <span class="step-text">解析图层</span>
+                    </div>
+                    <div class="step" id="step3">
+                        <span class="step-icon">3</span>
+                        <span class="step-text">识别元素</span>
+                    </div>
+                    <div class="step" id="step4">
+                        <span class="step-icon">4</span>
+                        <span class="step-text">计算工程量</span>
+                    </div>
+                    <div class="step" id="step5">
+                        <span class="step-icon">5</span>
+                        <span class="step-text">导出Excel</span>
+                    </div>
+                </div>
+                <div class="current-step" id="currentStep">正在上传文件...</div>
+            </div>
+
+            <!-- 结果区域 -->
+            <div class="result-section" id="resultSection" style="display: none;">
+                <div class="result-header">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    <h2>处理完成！</h2>
+                </div>
+                
+                <div class="result-summary" id="resultSummary">
+                    <!-- 动态填充 -->
+                </div>
+
+                <div class="result-actions">
+                    <button class="btn btn-primary" id="downloadBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        下载工程量表
+                    </button>
+                    <button class="btn btn-secondary" id="resetBtn">处理新文件</button>
+                </div>
+            </div>
+
+            <!-- 图层识别结果 -->
+            <div class="layers-section" id="layersSection" style="display: none;">
+                <h3>识别的图层和元素</h3>
+                <div class="layers-grid" id="layersGrid">
+                    <!-- 动态填充 -->
+                </div>
+            </div>
+
+            <!-- 工程量明细 -->
+            <div class="quantity-section" id="quantitySection" style="display: none;">
+                <h3>工程量明细（按GB/T 50856-2024分类）</h3>
+                <div class="quantity-table" id="quantityTable">
+                    <!-- 动态填充 -->
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>符合 GB/T 50856-2024《建设工程工程量清单计价标准》</p>
+            <p class="tech-info">技术支持: ezdxf + Flask + openpyxl</p>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
